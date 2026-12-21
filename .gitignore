@@ -2,3 +2,4 @@ node_modules/
 *.apk
 *.keystore
 google-services.json
+.env
