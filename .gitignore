@@ -3,3 +3,4 @@ node_modules/
 *.keystore
 google-services.json
 .env
+.DS_Store
