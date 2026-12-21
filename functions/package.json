@@ -1,0 +1,13 @@
+{
+  "name": "camiguin-market-functions",
+  "description": "Cloud Functions for Camiguin Market (chat push notifications)",
+  "main": "index.js",
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^6.1.1"
+  },
+  "private": true
+}

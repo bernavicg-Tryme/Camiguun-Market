@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function validImage() {
+      return request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Profile photos: the user writes only their own folder.
+    // Delete is a separate rule: on delete request.resource is null, so it has no size or type.
+    match /users/{userId}/{fileName} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == userId && validImage();
+      allow delete: if signedIn() && request.auth.uid == userId;
+    }
+
+    // Listing photos: a seller writes only inside their own folder.
+    match /listings/{sellerId}/{listingId}/{fileName} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == sellerId && validImage();
+      allow delete: if signedIn() && request.auth.uid == sellerId;
+    }
+  }
+}

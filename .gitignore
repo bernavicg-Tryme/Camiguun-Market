@@ -1,6 +1,17 @@
 node_modules/
 *.apk
 *.keystore
+*.jks
+*.iml
+keystore.properties
 google-services.json
 .env
 .DS_Store
+.gradle/
+/local.properties
+/.idea/
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
